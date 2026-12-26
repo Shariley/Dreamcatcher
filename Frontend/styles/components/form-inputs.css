@@ -1,0 +1,76 @@
+/* Base input styles */
+.dream-form input[type="text"],
+.dream-form input[type="password"],
+.dream-form input[type="email"],
+.dream-form input:not([type="checkbox"]):not([type="submit"]):not([type="button"]) {
+    width: 100%;
+    padding: 12px 15px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 2px solid var(--color-gold);
+    color: #ffffff;
+    font-size: 16px;
+    font-family: var(--font-family-base);
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+    box-shadow: 3px 3px 0 var(--color-gold);
+}
+
+/* Username inputs */
+#username,
+#register-name {
+    border-color: var(--color-bright-gold);
+    background: rgba(238, 183, 85, 0.1);
+}
+
+/* Focus state */
+.dream-form input:not([type="checkbox"]):focus {
+    outline: none;
+    border-color: var(--color-bright-gold);
+    background: rgba(238, 183, 85, 0.15);
+    box-shadow:
+            0 0 10px rgba(238, 183, 85, 0.3),
+            3px 3px 0 var(--color-bright-gold);
+}
+
+/* Hover state */
+.dream-form input:not([type="checkbox"]):hover {
+    border-color: var(--color-bright-gold);
+    background: rgba(238, 183, 85, 0.12);
+}
+
+/* Placeholder text */
+.dream-form input::placeholder {
+    color: rgba(238, 183, 85, 0.5);
+    font-style: italic;
+    font-size: 14px;
+}
+
+/* Error state */
+.dream-form input.error {
+    border-color: var(--color-error);
+    background: rgba(255, 107, 107, 0.1);
+    box-shadow: 3px 3px 0 var(--color-error);
+}
+
+/* Success state */
+.dream-form input.success {
+    border-color: #4caf50;
+    background: rgba(76, 175, 80, 0.1);
+    box-shadow: 3px 3px 0 #4caf50;
+}
+
+/* Disabled state */
+.dream-form input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    border-color: #666;
+    box-shadow: 3px 3px 0 #666;
+}
+
+/* Mobile input styles */
+@media (max-width: 768px) {
+    .dream-form input:not([type="checkbox"]) {
+        padding: 10px 12px;
+        font-size: 14px;
+    }
+}

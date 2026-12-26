@@ -1,0 +1,96 @@
+/* Mobile navigation layout */
+@media (max-width: 768px) {
+
+    /* Menu toggle button */
+    .menu-toggle {
+        display: inline-block;
+        order: 0;
+        line-height: 1;
+        padding: 8px 12px;
+    }
+
+    /* Position the search bar */
+    .hero-header .search {
+        order: 2;
+        flex: 1 0 100%;
+        min-width: 0;
+    }
+
+    /* Hide navigation groups outside the menu */
+    .hero-top,
+    .left-actions {
+        display: none !important;
+    }
+
+    /* Mobile menu container */
+    #mobile-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(22, 21, 74, 0.97);
+        border-top: 3px solid var(--color-gold);
+        padding: 14px 16px 18px;
+        z-index: 1200;
+        display: none;
+        max-height: 65vh;
+        overflow-y: auto;
+    }
+
+    .hero-header.menu-open #mobile-menu {
+        display: block;
+    }
+
+    /* Vertical navigation groups */
+    #mobile-menu .left-actions,
+    #mobile-menu .hero-top {
+        display: flex !important;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: stretch;
+        justify-content: center;
+        width: 100%;
+        gap: 12px;
+        margin: 0;
+    }
+
+    #mobile-menu .hero-top {
+        margin-top: 12px;
+    }
+
+    /* Full-width menu groups */
+    #mobile-menu .dropdown,
+    #mobile-menu .user-menu {
+        width: 100%;
+        margin: 0;
+    }
+
+    /* Consistent button dimensions */
+    #mobile-menu .button {
+        display: block;
+        width: 100%;
+        min-height: 46px;
+        flex: none;
+        margin: 0;
+        padding: 12px 16px;
+        text-align: center;
+    }
+
+    /* Expandable submenus */
+    #mobile-menu .dropdown-menu {
+        position: static;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        margin-top: 10px;
+        transform: none;
+    }
+}
+
+/* Desktop navigation visibility */
+@media (min-width: 769px) {
+    .menu-toggle,
+    #mobile-menu {
+        display: none !important;
+    }
+}

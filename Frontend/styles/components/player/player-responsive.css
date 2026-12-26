@@ -1,0 +1,18 @@
+/* Compact player layout */
+@media (max-width: 720px) {
+    #podcast-player {
+        gap: 8px;
+        padding: 10px 12px;
+    }
+
+    #volume-control {
+        width: 100px;
+    }
+
+    .playlist-sidebar {
+        right: 8px;
+        left: 8px;
+        width: auto;
+        max-height: 60vh;
+    }
+}

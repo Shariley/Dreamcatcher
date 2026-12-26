@@ -1,0 +1,49 @@
+/* Episode list */
+.episode-list {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 0;
+    display: grid;
+    gap: 8px;
+}
+
+/* Episode item */
+.episode-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--color-dark-blue);
+    border: 2px solid var(--color-pink);
+    border-radius: 0;
+    padding: 10px 12px;
+}
+
+/* Episode link */
+.episode-link {
+    color: var(--color-light-gold);
+    text-decoration: none;
+    flex: 1 1 auto;
+    margin-right: 10px;
+    background: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    outline: none;
+    text-shadow: none !important;
+    appearance: none;
+    display: inline;
+    padding: 0;
+}
+
+.episode-link:hover,
+.episode-link:active {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: 0 !important;
+}
+
+/* Keep episode items and their controls flat */
+#podcast-details .episode-item,
+#podcast-details .episode-item * {
+    box-shadow: none !important;
+}

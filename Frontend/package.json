@@ -1,0 +1,22 @@
+{
+  "source": "index.html",
+  "scripts": {
+    "start": "parcel --host 127.0.0.1 --port 1234",
+    "build": "parcel build --target prod"
+  },
+  "targets": {
+    "prod": {
+      "distDir": "prod",
+      "sourceMap": false
+    }
+  },
+  "devDependencies": {
+    "parcel": "^2.16.0",
+    "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "@mischnic/json-sourcemap": {
+      "@lezer/lr": "1.4.2"
+    }
+  }
+}

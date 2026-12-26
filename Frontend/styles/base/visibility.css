@@ -1,0 +1,11 @@
+/* Hidden elements */
+.hidden {
+    display: none !important;
+}
+
+/* Mobile visibility */
+@media (max-width: 500px) {
+    .mobile-hide {
+        display: none !important;
+    }
+}

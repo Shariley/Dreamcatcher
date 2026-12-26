@@ -1,0 +1,39 @@
+/* Navigation groups */
+.hero-top {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+}
+
+.hero-bottom {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+}
+
+.left-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+/* Tablet navigation */
+@media (max-width: 1024px) {
+    .hero-bottom {
+        display: contents;
+    }
+
+    .left-actions {
+        order: 1;
+        flex: 0 1 auto;
+        flex-wrap: wrap;
+    }
+
+    .hero-top {
+        order: 1;
+        flex: 0 1 auto;
+        justify-content: flex-start;
+    }
+}

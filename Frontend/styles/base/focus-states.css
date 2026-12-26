@@ -1,0 +1,6 @@
+/* Navigation keyboard focus */
+nav a:focus-visible {
+    outline: 3px solid var(--dc-focus-color);
+    outline-offset: 3px;
+    box-shadow: var(--dc-focus-glow);
+}

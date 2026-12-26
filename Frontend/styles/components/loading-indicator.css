@@ -1,0 +1,25 @@
+/* Loading indicator layout */
+#loading-spinner {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 12px;
+    position: relative;
+    margin: 40px auto;
+}
+
+/* Loading animation */
+#loading-spinner img {
+    width: 160px;
+    height: auto;
+    image-rendering: pixelated;
+}
+
+/* Loading message */
+#loading-spinner p {
+    font-size: 1.4rem;
+    color: var(--color-gold);
+    margin: 0;
+    text-align: center;
+}

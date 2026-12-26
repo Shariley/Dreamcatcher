@@ -1,0 +1,42 @@
+/* Queue list layout */
+#playlist-items {
+    display: grid;
+    gap: 6px;
+    overflow-y: auto;
+}
+
+/* Queue episode items */
+#playlist-items .playlist-item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: var(--color-dark-blue);
+    border: 2px solid var(--color-pink);
+    border-radius: 0;
+    padding: 8px 10px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+}
+
+/* Currently playing episode */
+#playlist-items .playlist-item.current {
+    background: #5446a0;
+    border-color: var(--color-gold);
+}
+
+/* General episode item states */
+.playlist-item:hover {
+    background-color: #f5f5f5;
+}
+
+.playlist-item:focus {
+    outline: 2px solid #eee;
+    outline-offset: -2px;
+}
+
+.playlist-item.current {
+    font-weight: bold;
+    background-color: #e3f2fd;
+}

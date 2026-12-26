@@ -1,0 +1,12 @@
+/* Base gold card */
+.gold-card {
+    background: var(--color-purple);
+    color: var(--color-dark-purple);
+    border: 10px solid var(--color-gold);
+    box-shadow: 8px 8px 0 var(--color-pink);
+    border-radius: 0;
+    width: min(1000px, 92vw);
+    padding: clamp(18px, 3vw, 32px);
+    max-height: 80vh;
+    overflow: visible;
+}

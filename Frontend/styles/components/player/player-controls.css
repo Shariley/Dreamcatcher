@@ -1,0 +1,33 @@
+/* Playback controls layout */
+.player-controls {
+    grid-column: 1 / 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Shared player button styles */
+#podcast-player .player-controls button,
+#podcast-player .playlist-toggle,
+#mute {
+    background: transparent;
+    color: var(--color-gold);
+    border: 3px solid var(--color-gold);
+    border-radius: 0;
+    padding: 8px 12px;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+/* Button hover states */
+#podcast-player .player-controls button:hover,
+#podcast-player .playlist-toggle:hover,
+#mute:hover {
+    background: rgba(238, 183, 85, 0.2);
+}
+
+/* Consistent play and pause button width */
+#play-pause-btn {
+    min-width: 48px;
+}

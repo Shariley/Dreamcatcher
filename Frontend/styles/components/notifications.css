@@ -1,0 +1,94 @@
+/* Notification container */
+#notification-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: max-content;
+    max-width: min(420px, calc(100vw - 40px));
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 9999;
+    pointer-events: none;
+}
+
+/* Base notification */
+.notification {
+    padding: 12px 20px;
+    border: 3px solid;
+    border-radius: 0;
+    font-family: var(--font-family-base);
+    font-weight: bold;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+    animation: notification-enter 0.3s ease both;
+}
+
+/* Information notification */
+.notification--info {
+    background: var(--color-gold);
+    color: var(--color-dark-purple);
+    border-color: var(--color-dark-purple);
+    box-shadow: 4px 4px 0 var(--color-pink);
+}
+
+/* Success notification */
+.notification--success {
+    background: var(--color-success);
+    color: var(--color-dark-purple);
+    border-color: var(--color-success);
+    box-shadow: 4px 4px 0 var(--color-pink);
+}
+
+/* Error notification */
+.notification--error {
+    background: var(--color-error);
+    color: var(--color-dark-purple);
+    border-color: var(--color-error);
+    box-shadow: 4px 4px 0 var(--color-dark-purple);
+}
+
+/* Leaving notification */
+.notification--leaving {
+    animation: notification-exit 0.3s ease both;
+}
+
+/* Entrance animation */
+@keyframes notification-enter {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Exit animation */
+@keyframes notification-exit {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+/* Mobile notification layout */
+@media (max-width: 768px) {
+    #notification-container {
+        top: 12px;
+        right: 12px;
+        max-width: calc(100vw - 24px);
+    }
+
+    .notification {
+        padding: 10px 14px;
+        font-size: 0.85rem;
+    }
+}

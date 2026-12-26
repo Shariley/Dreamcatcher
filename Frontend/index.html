@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dreamcatcher Podcast</title>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles/main.css">
+
+    <!-- Configuration -->
+    <script src="scripts/config/api-config.js" defer></script>
+    <script src="scripts/config/genre-config.js" defer></script>
+
+    <!-- Authentication storage -->
+    <script src="scripts/authentication/session-storage.js" defer></script>
+
+    <!-- API communication -->
+    <script src="scripts/api/backend-api.js" defer></script>
+    <script src="scripts/api/auth-api.js" defer></script>
+    <script src="scripts/api/favorites-api.js" defer></script>
+    <script src="scripts/api/fyyd-api.js" defer></script>
+    <script src="scripts/api/playlist-api.js" defer></script>
+    <script src="scripts/api/profile-api.js" defer></script>
+
+    <!-- Utilities -->
+    <script src="scripts/utils/assets.js" defer></script>
+    <script src="scripts/utils/time-format.js" defer></script>
+    <script src="scripts/utils/password-validation.js" defer></script>
+
+    <!-- Shared components -->
+    <script src="scripts/components/notifications.js" defer></script>
+    <script src="scripts/components/password-visibility.js" defer></script>
+
+    <!-- Authentication -->
+    <script src="scripts/authentication/login.js" defer></script>
+    <script src="scripts/authentication/registration.js" defer></script>
+    <script src="scripts/authentication/logout.js" defer></script>
+    <script src="scripts/authentication/session-management.js" defer></script>
+
+    <!-- Account management -->
+    <script src="scripts/account/account-settings.js" defer></script>
+
+    <!-- Application scripts -->
+    <script src="scripts/favorites.js" defer></script>
+    <script src="scripts/player/playback-queue.js" defer></script>
+    <script src="scripts/player/audio-player.js" defer></script>
+    <script src="scripts/player/player-controls.js" defer></script>
+    <script src="scripts/player/player-display.js" defer></script>
+    <script src="scripts/playlist.js" defer></script>
+    <script src="scripts/podcast_seite.js" defer></script>
+    <script src="scripts/search_podcast.js" defer></script>
+    <script src="scripts/section_controls.js" defer></script>
+    <script src="scripts/sugg.js" defer></script>
+    <script src="scripts/script.js" defer></script>
+    <script src="scripts/mobile_version.js" defer></script>
+    <script src="scripts/profile.js" defer></script></head>
+
+<body>
+<!-- Dreamcard assets -->
+<div id="dreamcard-assets" hidden>
+    <img id="asset-card-frame"
+         src="img/Dreamcatcher-Podcastframe.png" alt="Podcast Frame">
+
+    <img id="asset-go-button"
+         src="img/Button-GO-Podcastframe.png" alt="GO-Button">
+
+    <img id="asset-more-button"
+         src="img/Button-MORE-Podcastframe.png" alt="MORE-Button">
+
+    <img id="asset-card-back"
+         src="img/Podcastframe-Information-site.png" alt="Information-Site">
+
+    <img id="asset-back-button"
+         src="img/back-button-frame-information-site.png" alt="BACK-Button">
+</div>
+
+<!-- Keyboard navigation -->
+<a href="#main" class="skip-link">Skip to content</a>
+
+<!-- Application header -->
+<header class="hero-header" role="banner">
+    <div class="hero-top">
+        <button type="button"
+                class="button ghost"
+                data-action="login"
+                title="Sign in"
+                aria-label="Open login page"
+                id="login-button">
+            LOGIN
+        </button>
+        <div class="user-menu" id="user-menu">
+            <button type="button"
+                    class="button ghost user-menu-button"
+                    id="user-menu-button"
+                    aria-expanded="false"
+                    aria-controls="user-dropdown">
+                <span class="username" id="header-username"></span> ▼
+            </button>
+            <div class="dropdown-menu" id="user-dropdown">
+                <button type="button" class="button" data-action="profile" id="profile-button">PROFILE</button>
+                <button type="button" class="button" data-action="account-settings">SETTINGS</button>
+                <hr>
+                <button type="button" class="button" data-action="logout" id="logout-button">LOGOUT</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Search result count -->
+    <span id="search-result-count"
+          class="search-result-count"
+          role="status"></span>
+
+    <div class="hero-bottom">
+        <div class="left-actions">
+            <button type="button" class="button" data-action="home" title="Homepage">HOME</button>
+
+            <!-- Settings navigation -->
+            <div class="dropdown">
+                <button type="button"
+                        class="button"
+                        id="settingsButton"
+                        aria-expanded="false"
+                        aria-controls="settingsMenu"
+                        title="Settings">
+                    SETTINGS
+                </button>
+                <div class="dropdown-menu" id="settingsMenu">
+                    <button type="button" class="button setting-option" data-setting="general">General</button>
+                    <button type="button" class="button setting-option" data-setting="account">Account</button>
+                    <button type="button" class="button setting-option" data-setting="personification">Personification</button>
+                    <button type="button" class="button setting-option" data-setting="languages">Languages</button>
+                    <button type="button" class="button setting-option" data-setting="notifications">Notifications</button>
+                    <button type="button" class="button setting-option" data-setting="help">Help</button>
+                </div>
+            </div>
+
+            <!-- Genre navigation -->
+            <div class="dropdown">
+                <button type="button"
+                        class="button"
+                        id="genreButton"
+                        aria-expanded="false"
+                        aria-controls="genreMenu"
+                        title="Genres">
+                    GENRES
+                </button>
+                <div class="dropdown-menu" id="genreMenu">
+                    <button type="button" class="button genre-option" data-genre="Sleep">SLEEP</button>
+                    <button type="button" class="button genre-option" data-genre="BedtimeStories">BEDTIME STORIES</button>
+                    <button type="button" class="button genre-option" data-genre="Lullabies">LULLABIES</button>
+                    <button type="button" class="button genre-option" data-genre="ASMR">ASMR</button>
+                    <button type="button" class="button genre-option" data-genre="Nature">NATURE</button>
+                    <button type="button" class="button genre-option" data-genre="TrueCrime">TRUE CRIME</button>
+                </div>
+            </div>
+
+            <button type="button" class="button" data-action="favorites" title="Favorites">FAVORITES</button>
+        </div>
+
+        <!-- Podcast search -->
+        <form id="podcast-search-form" class="search" role="search">
+            <label for="titleSearch" class="sr-only">SEARCH FOR TITLE</label>
+
+            <input
+                id="titleSearch"
+                type="text"
+                placeholder="SEARCH FOR TITLE"
+                title="Search"
+            >
+
+            <button type="submit" class="button cta">
+                SEARCH
+            </button>
+        </form>
+    </div>
+</header>
+
+<!-- Main content -->
+<main id="main">
+
+    <!-- Home page -->
+    <section id="home" class="section active">
+        <div class="home-hero">
+            <div class="gold-card">
+                <div class="home-brand">
+                    <img src="img/dreamcatcher-logo.png" alt="Dreamcatcher Logo" class="home-logo">
+                    <div class="home-title">
+                        <h1>DREAMCATCHER</h1>
+                        <p class="tagline">PODCASTS THAT WILL CATCH YOUR DREAMS.</p>
+                    </div>
+                </div>
+
+                <!-- Quick genre selection -->
+                <div class="quick-genres">
+                    <button type="button" class="button chip genre-chip" data-genre="Sleep">SLEEP</button>
+                    <button type="button" class="button chip genre-chip" data-genre="BedtimeStories">BEDTIME STORIES</button>
+                    <button type="button" class="button chip genre-chip" data-genre="Lullabies">LULLABIES</button>
+                    <button type="button" class="button chip genre-chip" data-genre="ASMR">ASMR</button>
+                    <button type="button" class="button chip genre-chip" data-genre="Nature">NATURE</button>
+                </div>
+
+                <!-- How it works -->
+                <section class="how-it-works">
+                    <h2>HOW IT WORKS:</h2>
+                    <ul class="sub-steps">
+                        <li>
+                            <img src="img/Button-GO-Podcastframe.png" alt="Go Button" class="icon">
+                            START YOUR DREAM PODCAST WITH "GO"
+                        </li>
+                        <li>
+                            <img src="img/Button-MORE-Podcastframe.png" alt="More Button" class="icon">
+                            FLIP DREAMCARDS WITH "MORE" TO GET MORE INFORMATION ABOUT THE PODCAST
+                        </li>
+                        <li>
+                            <img src="img/Dreamcatcher-Podcastframe.png" alt="Dreamcard" class="icon">
+                            CLICK THE DREAMCARD TO SEE MORE EPISODES
+                        </li>
+                    </ul>
+                </section>
+            </div>
+
+            <!-- Dreamy Picks carousel -->
+            <div class="gold-card gold-card--picks">
+                <div class="picks-titlebar">
+                    <h2 class="picks-title">⋆⋅☆⋅⋆ DREAMY PICKS</h2>
+                    <button class="picks-zoom" type="button" aria-label="Zoom suggestions" aria-pressed="false" title="Zoom">🔍︎</button>
+                </div>
+
+                <div class="picks-rail">
+                    <button class="picks-nav prev" type="button" aria-label="Previous" aria-controls="home-suggestions-grid">◀</button>
+                    <div id="home-suggestions-grid" class="picks-grid" aria-live="polite"></div>
+                    <button class="picks-nav next" type="button" aria-label="Next" aria-controls="home-suggestions-grid">▶</button>
+                </div>
+
+                <div id="picks-status" class="picks-status">CATCHING DREAMY PODCASTS… ｡☆ *.☽ ☆ﾟ</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search results -->
+    <section id="results" class="section" aria-label="Search results">
+
+        <!-- Search feedback -->
+        <div
+            id="status-message"
+            class="search-status"
+            role="status"
+            aria-live="polite"
+        ></div>
+
+        <!-- Podcast results -->
+        <div id="podcast-list"></div>
+
+        <!-- Loading indicator -->
+        <div
+            id="loading-spinner"
+            class="loading-spinner"
+            role="status"
+            aria-live="polite"
+        >
+            <p class="search-status">LOOKING FOR PODCASTS...</p>
+
+            <img
+                src="img/logo-ladeanimation_new.gif"
+                alt=""
+                aria-hidden="true"
+                class="loader-gif"
+            >
+        </div>
+    </section>
+
+    <!-- Login page -->
+    <section id="login" class="section dream-section-center" aria-labelledby="login-title">
+        <div class="dream-box" tabindex="-1">
+            <h2 id="login-title">LOGIN</h2>
+
+            <form id="login-form" class="dream-form">
+                <div>
+                    <label for="username">Username</label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Username"
+                        autocomplete="username"
+                    >
+                </div>
+
+                <div>
+                    <label for="password">Password</label>
+
+                    <div class="password-input-wrapper">
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Password"
+                            autocomplete="current-password"
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            data-target="password"
+                            aria-label="Show password"
+                            onclick="togglePasswordVisibility(this)"
+                        >
+                            👁️
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Remember me option -->
+                <div class="checkbox-wrapper">
+                    <input type="checkbox" id="remember-me" name="remember-me">
+                    <label for="remember-me">Remember me</label>
+                </div>
+
+                <div>
+                    <button type="submit" class="login-button">Login</button>
+                </div>
+            </form>
+
+            <div class="links">
+                <a href="/register">Register</a>
+
+                <button
+                    type="button"
+                    class="button"
+                    aria-haspopup="dialog"
+                    aria-controls="forgotPasswordModal"
+                    onclick="openForgotPasswordModal(event)"
+                >
+                    Forgot Password?
+                </button>
+            </div>
+
+            <div class="stars">⋆ ✧ ⋆ ✧ ⋆</div>
+        </div>
+    </section>
+
+
+    <!-- Password reset modal -->
+    <dialog
+        id="forgotPasswordModal"
+        class="password-reset-modal"
+        aria-labelledby="password-reset-title"
+        aria-describedby="password-reset-description"
+    >
+        <div class="password-reset-content">
+            <h2 id="password-reset-title" class="password-reset-title">
+                Reset Password
+            </h2>
+
+            <p id="password-reset-description" class="password-reset-description">
+                Password reset by email is unavailable in this local demo. You can change your password in your account settings when logged in.
+            </p>
+
+            <div class="password-reset-actions">
+                <button
+                    type="button"
+                    class="button"
+                    onclick="closeForgotPasswordModal()"
+                >
+                    Close
+                </button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Registration page -->
+    <section id="register" class="section dream-section-center" aria-labelledby="register-title">
+        <div class="dream-box" tabindex="-1">
+            <h2 id="register-title">REGISTER</h2>
+
+            <form id="register-form" class="dream-form">
+                <div>
+                    <label for="register-name">Username</label>
+
+                    <input
+                        type="text"
+                        id="register-name"
+                        placeholder="Write your username"
+                        autocomplete="username"
+                    >
+                </div>
+
+                <div>
+                    <label for="register-password">Password</label>
+
+                    <div class="password-input-wrapper">
+                        <input
+                            type="password"
+                            id="register-password"
+                            placeholder="Write your password"
+                            autocomplete="new-password"
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            data-target="register-password"
+                            aria-label="Show password"
+                            onclick="togglePasswordVisibility(this)"
+                        >
+                            👁️
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="register-password-repeat">Repeat Password</label>
+
+                    <div class="password-input-wrapper">
+                        <input
+                            type="password"
+                            id="register-password-repeat"
+                            placeholder="Repeat your password"
+                            autocomplete="new-password"
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            data-target="register-password-repeat"
+                            aria-label="Show password"
+                            onclick="togglePasswordVisibility(this)"
+                        >
+                            👁️
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <button
+                        type="submit"
+                        id="register-submit"
+                        class="register-button"
+                    >
+                        Register
+                    </button>
+                </div>
+            </form>
+            <div class="stars">⋆ ✧ ⋆ ✧ ⋆</div>
+        </div>
+    </section>
+
+    <!-- Podcast player -->
+    <div id="podcast-player" class="hidden" role="region" aria-label="Podcast player">
+
+        <!-- Player header -->
+        <div class="player-header">
+            <h2 id="nowPlaying">CHOOSE A PODCAST</h2>
+
+            <button
+                id="close-player"
+                type="button"
+                onclick="closePlayer()"
+                data-tooltip="CLOSE PLAYER"
+                aria-label="Close player"
+            >
+                ×
+            </button>
+        </div>
+
+        <!-- Queue toggle -->
+        <div class="playlist-group">
+            <button
+                type="button"
+                class="playlist-toggle"
+                aria-label="Toggle playback queue"
+                aria-expanded="false"
+                aria-controls="playlist-sidebar"
+            >
+                <img src="img/star.png" alt="" class="playlist-toggle-icon">
+            </button>
+
+            <div class="playlist-indicator" id="playlist-count">0</div>
+        </div>
+
+        <!-- Playback controls -->
+        <div class="player-controls">
+            <button
+                type="button"
+                id="prev-btn"
+                data-tooltip="Previous"
+                aria-label="Previous episode"
+            >
+                ⏮
+            </button>
+
+            <button
+                type="button"
+                id="play-pause-btn"
+                data-tooltip="Play/Pause"
+                aria-label="Play or pause episode"
+            >
+                ▶
+            </button>
+
+            <button
+                type="button"
+                id="next-btn"
+                data-tooltip="Next"
+                aria-label="Next episode"
+            >
+                ⏭
+            </button>
+
+            <button
+                type="button"
+                id="favorite-btn"
+                data-tooltip="FAVORITE"
+                aria-label="Toggle favorite"
+            >
+                ♡
+            </button>
+        </div>
+
+        <!-- Playback queue -->
+        <div
+            class="playlist-sidebar"
+            id="playlist-sidebar"
+            role="region"
+            aria-labelledby="playlist-title"
+        >
+            <div class="playlist-header">
+                <h3 id="playlist-title">Playlist</h3>
+
+                <button
+                    type="button"
+                    id="close-playlist"
+                    aria-label="Close playback queue"
+                    onclick="closePlaylist()"
+                >
+                    ×
+                </button>
+            </div>
+
+            <div id="playlist-items"></div>
+        </div>
+
+        <!-- Playback progress -->
+        <div class="progress-container">
+            <span id="current-time">0:00</span>
+
+            <input
+                type="range"
+                id="progress-bar"
+                min="0"
+                max="100"
+                value="0"
+                aria-label="Playback position"
+                oninput="seekAudio()"
+            >
+
+            <span id="duration">0:00</span>
+        </div>
+
+        <!-- Audio source -->
+        <audio id="audio">
+            <source id="audio-source" type="audio/mpeg">
+            YOUR BROWSER MAY NOT SUPPORT THIS AUDIO ELEMENT.
+        </audio>
+
+        <!-- Volume controls -->
+        <div class="volume-control">
+            <button
+                type="button"
+                id="mute"
+                data-tooltip="MUTE"
+                aria-label="Toggle mute"
+            >
+                🔊
+            </button>
+
+            <input
+                type="range"
+                id="volume-control"
+                min="0"
+                max="1"
+                step="0.01"
+                value="0.2"
+                aria-label="Volume"
+                oninput="changeVolume()"
+            >
+        </div>
+    </div>
+
+    <!-- Podcast details -->
+    <section id="podcast-details-section" class="section">
+        <button class="button back-btn" onclick="showSection('results')">← BACK TO LIST</button>
+        <div id="podcast-details"></div>
+    </section>
+
+    <!-- Favorites page -->
+    <section id="favorites-section" class="section">
+        <h2>YOUR FAVORITE EPISODES</h2>
+        <div id="favorites-list-container">
+            <div id="favorites-list"></div>
+        </div>
+    </section>
+
+    <!-- Settings page -->
+    <section id="settings" class="section" aria-label="Settings">
+        <section id="settings-general" class="dream-section-center" aria-labelledby="settings-general-title">
+            <div class="dream-box" tabindex="-1">
+                <h2 id="settings-general-title">SETTINGS · GENERAL</h2>
+                <p>THIS PAGE IS ONLY A DREAM FOR NOW</p>
+                <div class="stars">⋆ ✧ ⋆ ✧ ⋆</div>
+            </div>
+        </section>
+
+        <section id="settings-account" class="dream-section-center" aria-labelledby="settings-account-title">
+            <div class="dream-box" tabindex="-1">
+                <h2 id="settings-account-title">SETTINGS · ACCOUNT</h2>
+                <p>THIS PAGE IS ONLY A DREAM FOR NOW</p>
+                <div class="stars">⋆ ✧ ⋆ ✧ ⋆</div>
+            </div>
+        </section>
+
+        <section id="settings-personification" class="dream-section-center" aria-labelledby="settings-personification-title">
+            <div class="dream-box" tabindex="-1">
+                <h2 id="settings-personification-title">SETTINGS · PERSONIFICATION</h2>
+                <p>THIS PAGE IS ONLY A DREAM FOR NOW</p>
+                <div class="stars">⋆ ✧ ⋆ ✧ ⋆</div>
+            </div>
+        </section>
+
+        <section id="settings-languages" class="dream-section-center" aria-labelledby="settings-languages-title">
+            <div class="dream-box" tabindex="-1">
+                <h2 id="settings-languages-title">SETTINGS · LANGUAGES</h2>
+                <p>THIS PAGE IS ONLY A DREAM FOR NOW</p>
+                <div class="stars">⋆ ✧ ⋆ ✧ ⋆</div>
+            </div>
+        </section>
+
+        <section id="settings-notifications" class="dream-section-center" aria-labelledby="settings-notifications-title">
+            <div class="dream-box" tabindex="-1">
+                <h2 id="settings-notifications-title">SETTINGS · NOTIFICATIONS</h2>
+                <p>THIS PAGE IS ONLY A DREAM FOR NOW</p>
+                <div class="stars">⋆ ✧ ⋆ ✧ ⋆</div>
+            </div>
+        </section>
+
+        <section id="settings-help" class="dream-section-center" aria-labelledby="settings-help-title">
+            <div class="dream-box" tabindex="-1">
+                <h2 id="settings-help-title">SETTINGS · HELP</h2>
+                <p>THIS PAGE IS ONLY A DREAM FOR NOW</p>
+                <div class="stars">⋆ ✧ ⋆ ✧ ⋆</div>
+            </div>
+        </section>
+    </section>
+
+    <!-- Profile page -->
+    <section id="profile-page" class="section dream-section-center" aria-labelledby="profile-title">
+        <div class="dream-box" tabindex="-1">
+            <h2 id="profile-title">YOUR PROFILE</h2>
+
+            <!-- Profile information -->
+            <dl class="profile-info">
+                <div class="profile-info-item">
+                    <dt class="profile-info-label">USERNAME</dt>
+                    <dd id="profile-username" class="profile-value profile-username"></dd>
+                </div>
+
+                <div class="profile-info-item">
+                    <dt class="profile-info-label">MEMBER SINCE</dt>
+                    <dd id="profile-created" class="profile-value"></dd>
+                </div>
+            </dl>
+
+            <!-- Profile actions -->
+            <div class="profile-actions">
+                <button type="button" class="button" id="account-settings-btn">
+                    ACCOUNT SETTINGS
+                </button>
+
+                <button type="button" class="button" onclick="window.backToList()">
+                    BACK
+                </button>
+            </div>
+
+            <div class="stars">⋆ ✧ ⋆ ✧ ⋆</div>
+        </div>
+    </section>
+
+    <!-- Account settings -->
+    <section id="account-page" class="section dream-section-center" aria-labelledby="account-title">
+        <div class="dream-box" tabindex="-1">
+            <h2 id="account-title">ACCOUNT SETTINGS</h2>
+
+            <!-- Change password form -->
+            <form id="change-password-form" class="dream-form">
+                <div>
+                    <label for="current-password">Current Password</label>
+
+                    <div class="password-input-wrapper">
+                        <input
+                            type="password"
+                            id="current-password"
+                            placeholder="Enter current password"
+                            autocomplete="current-password"
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            data-target="current-password"
+                            aria-label="Show password"
+                            onclick="togglePasswordVisibility(this)"
+                        >
+                            👁️
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="new-password">New Password</label>
+
+                    <div class="password-input-wrapper">
+                        <input
+                            type="password"
+                            id="new-password"
+                            placeholder="Enter new password"
+                            autocomplete="new-password"
+                            aria-describedby="password-requirements"
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            data-target="new-password"
+                            aria-label="Show password"
+                            onclick="togglePasswordVisibility(this)"
+                        >
+                            👁️
+                        </button>
+                    </div>
+
+                    <small id="password-requirements" class="password-requirements">
+                        Min. 8 characters, with uppercase, lowercase and number
+                    </small>
+                </div>
+
+                <div>
+                    <label for="confirm-new-password">Confirm New Password</label>
+
+                    <div class="password-input-wrapper">
+                        <input
+                            type="password"
+                            id="confirm-new-password"
+                            placeholder="Confirm new password"
+                            autocomplete="new-password"
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            data-target="confirm-new-password"
+                            aria-label="Show password"
+                            onclick="togglePasswordVisibility(this)"
+                        >
+                            👁️
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Form actions -->
+                <div class="account-form-actions">
+                    <button
+                        type="submit"
+                        class="button"
+                        id="change-password-btn"
+                    >
+                        CHANGE PASSWORD
+                    </button>
+
+                    <button
+                        type="button"
+                        class="button"
+                        onclick="showProfilePage()"
+                    >
+                        BACK TO PROFILE
+                    </button>
+                </div>
+            </form>
+
+            <!-- Account deletion -->
+            <section class="account-deletion" aria-labelledby="account-deletion-title">
+                <h3 id="account-deletion-title" class="account-deletion-title">
+                    ⚠️ DANGER ZONE
+                </h3>
+
+                <button
+                    type="button"
+                    class="button account-deletion-button"
+                    onclick="deleteAccount()"
+                >
+                    DELETE ACCOUNT
+                </button>
+            </section>
+
+        </div>
+    </section>
+
+</main>
+
+<!-- Application notifications -->
+<div
+    id="notification-container"
+    role="status"
+    aria-live="polite"
+    aria-atomic="false"
+    aria-relevant="additions"
+></div>
+
+</body>
+</html>

@@ -1,0 +1,98 @@
+/* Queue panel layout */
+.playlist-sidebar {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    width: min(360px, 86vw);
+    height: min(60vh, 520px);
+    overflow: hidden;
+    background: rgba(22, 21, 74, 0.97);
+    color: var(--color-gold);
+    border: 8px solid var(--color-gold);
+    border-radius: 0;
+    box-shadow: 10px 10px 0 var(--color-pink);
+    display: none;
+    padding: 12px;
+    z-index: 1300;
+    scrollbar-color: var(--color-pink) var(--color-dark-blue);
+    scrollbar-width: thin;
+}
+
+/* Open panel state */
+.playlist-sidebar.open {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Sticky queue header */
+.playlist-header {
+    position: sticky;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    top: 0;
+    flex-shrink: 0;
+    min-height: 40px;
+    background: rgba(22, 21, 74, 0.97);
+    padding-top: 10px;
+    border-bottom: 2px solid var(--color-gold);
+    margin-bottom: 10px;
+}
+
+.playlist-header h3 {
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    flex: 1;
+    margin: 0;
+}
+
+/* Queue close button */
+#close-playlist {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 24px;
+    height: 24px;
+    background: transparent;
+    color: var(--color-gold);
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 16px;
+    font-weight: bold;
+    border: 2px solid var(--color-gold);
+    border-radius: 0;
+    box-shadow: 2px 2px 0 var(--color-pink);
+    cursor: pointer;
+    line-height: 20px;
+    text-align: center;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-left: 10px;
+}
+
+#close-playlist:hover {
+    background: rgba(238, 183, 85, 0.15);
+}
+
+/* WebKit scrollbar */
+.playlist-sidebar::-webkit-scrollbar {
+    width: 14px;
+}
+
+.playlist-sidebar::-webkit-scrollbar-track {
+    background: var(--color-dark-blue);
+    border: 3px solid var(--color-gold);
+    box-shadow: 3px 3px 0 var(--color-pink);
+}
+
+.playlist-sidebar::-webkit-scrollbar-thumb {
+    background: var(--color-pink);
+    border: 3px solid var(--color-dark-purple);
+    border-radius: 0;
+}
+
+.playlist-sidebar::-webkit-scrollbar-thumb:hover {
+    background: #f8bfe1;
+}

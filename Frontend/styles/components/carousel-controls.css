@@ -1,0 +1,82 @@
+/* Carousel controls */
+.picks-zoom,
+.picks-nav {
+    background: rgba(22, 21, 74, 0.92);
+    color: var(--color-gold);
+    border: 3px solid var(--color-gold);
+    border-radius: 0;
+    cursor: pointer;
+}
+
+/* Hover state */
+.picks-zoom:hover,
+.picks-nav:hover {
+    background: rgba(238, 183, 85, 0.2);
+}
+
+/* Zoom button */
+.picks-zoom {
+    padding: 6px 10px;
+    line-height: 1;
+}
+
+/* Navigation buttons */
+.picks-nav {
+    padding: 8px 12px;
+    font: inherit;
+    text-transform: uppercase;
+    z-index: 5;
+}
+
+/* Disabled navigation */
+.picks-nav:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Mobile navigation */
+@media (max-width: 600px) {
+    .picks-nav {
+        display: inline-grid;
+        place-items: center;
+        padding: 6px 8px;
+        font-size: 14px;
+        box-shadow: 4px 4px 0 var(--color-pink);
+    }
+}
+
+/* Expanded navigation */
+.gold-card--picks.is-zoomed .picks-nav {
+    width: 56px;
+    height: 56px;
+    display: grid;
+    place-items: center;
+    font-size: 28px;
+    line-height: 1;
+    border-width: 4px;
+    box-shadow: 6px 6px 0 var(--color-pink);
+    background: rgba(22, 21, 74, 0.95);
+}
+
+/* Expanded navigation focus */
+.gold-card--picks.is-zoomed .picks-nav:focus-visible {
+    outline: 3px solid var(--color-light-gold);
+    outline-offset: 2px;
+}
+
+/* Zoom state on small screens */
+@media (max-width: 500px) {
+    .picks-zoom {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+}
+
+/* Keyboard focus */
+.picks-nav:focus-visible,
+.picks-zoom:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+    box-shadow: var(--dc-focus-glow);
+    animation: none;
+}

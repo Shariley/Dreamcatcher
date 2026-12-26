@@ -1,0 +1,35 @@
+/* Form spacing */
+.dream-form div {
+    margin-bottom: 25px;
+}
+
+.dream-form div:last-child {
+    margin-top: 50px;
+}
+
+/* Input containers */
+.dream-form .input-wrapper,
+.dream-form div:has(> input:not([type="checkbox"])) {
+    margin-bottom: 20px;
+    position: relative;
+    width: 100%;
+}
+
+/* Form labels */
+.dream-form label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--color-gold);
+    font-weight: bold;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: left;
+}
+
+/* Mobile form labels */
+@media (max-width: 768px) {
+    .dream-form label {
+        font-size: 12px;
+    }
+}

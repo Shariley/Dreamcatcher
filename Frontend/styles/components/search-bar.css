@@ -1,0 +1,71 @@
+/* Search bar container */
+.search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    border: 3px solid var(--color-gold);
+    border-radius: 0;
+    padding: 6px 8px;
+    box-shadow: 4px 4px 0 var(--color-gold);
+    max-width: 100%;
+}
+
+/* Search input */
+.search input {
+    background: transparent;
+    border: none;
+    color: var(--color-gold);
+    font-size: 0.95rem;
+    outline: none;
+    padding: 8px 10px;
+    width: min(44ch, 42vw);
+    color-scheme: dark;
+}
+
+.search input::placeholder {
+    color: var(--color-gold);
+}
+
+.search .button {
+    box-shadow: none !important;
+}
+
+/* Autofill appearance in Chromium and Safari */
+.search input:-webkit-autofill {
+    -webkit-text-fill-color: var(--color-gold) !important;
+    caret-color: var(--color-gold);
+    -webkit-box-shadow: 0 0 0 1000px transparent inset !important;
+    box-shadow: 0 0 0 1000px transparent inset !important;
+    background-clip: content-box !important;
+    transition: background-color 9999s ease-out, color 9999s ease-out;
+}
+
+.search input:-webkit-autofill:hover,
+.search input:-webkit-autofill:focus,
+.search input:-webkit-autofill:active {
+    -webkit-text-fill-color: var(--color-gold) !important;
+    -webkit-box-shadow: 0 0 0 1000px transparent inset !important;
+    box-shadow: 0 0 0 1000px transparent inset !important;
+    background-clip: content-box !important;
+}
+
+/* Autofill appearance in Firefox */
+.search input:-moz-autofill {
+    box-shadow: inset 0 0 0 1000px transparent !important;
+    -moz-text-fill-color: var(--color-gold) !important;
+    caret-color: var(--color-gold);
+}
+
+/* Responsive search bar */
+@media (max-width: 1024px) {
+    .search {
+        order: 2;
+        flex: 1 0 100%;
+        width: 100%;
+    }
+
+    .search input {
+        width: 100%;
+    }
+}

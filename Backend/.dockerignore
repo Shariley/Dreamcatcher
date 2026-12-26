@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.*
+
+# Version control
+.git/
+
+# IDE configuration
+.idea/
+.vscode/
+*.iml
+
+# Logs
+logs/
+*.log
+
+# Certificates and private keys
+ssl/
+cert/
+certs/
+*.pem
+*.key
+*.crt
+*.cer
+*.p12
+*.pfx
+
+# Database files
+dump/
+backups/
+*.bson
+*.dump

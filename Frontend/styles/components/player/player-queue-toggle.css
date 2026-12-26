@@ -1,0 +1,89 @@
+/* Queue episode counter */
+.playlist-indicator {
+    position: absolute;
+    left: 40px;
+    bottom: 2px;
+    z-index: 1;
+    pointer-events: none;
+    background: none;
+    color: var(--color-gold);
+    border: 3px solid var(--color-purple);
+    padding: 2px 8px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* Queue toggle button */
+.playlist-toggle {
+    grid-column: 2 / 3;
+    grid-row: 2 / 4;
+    height: fit-content;
+    position: relative;
+}
+
+/* Queue toggle icon */
+.playlist-toggle-icon {
+    width: 20px;
+    height: 20px;
+}
+
+/* Queue toggle tooltip */
+.playlist-toggle::after {
+    content: "Playlist Queue";
+    position: absolute;
+    bottom: 120%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--color-purple);
+    color: var(--color-gold);
+    padding: 4px 8px;
+    border: 2px solid var(--color-gold);
+    white-space: nowrap;
+    font-size: 0.9rem;
+    border-radius: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    z-index: 2000;
+}
+
+.playlist-toggle:hover::after {
+    opacity: 1;
+}
+
+/* Queue toggle and counter group */
+.playlist-group {
+    position: absolute;
+    top: -25px;
+    left: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border: 5px solid var(--color-pink);
+    padding: 5px 5px;
+    background: rgba(22, 21, 74, 0.95);
+    z-index: 2000;
+}
+
+/* Grouped toggle button */
+.playlist-group .playlist-toggle {
+    background: transparent;
+    color: var(--color-pink);
+    border: 3px solid var(--color-gold);
+    border-radius: 0;
+    padding: 4px 8px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+/* Grouped episode counter */
+.playlist-group .playlist-indicator {
+    background: rgba(22, 21, 74, 0.92);
+    color: var(--color-pink);
+    border: 3px solid #a857d1;
+    padding: 3px 6px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    line-height: 1;
+    pointer-events: none;
+}

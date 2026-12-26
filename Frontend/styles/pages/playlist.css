@@ -1,0 +1,117 @@
+/* Playlist spacing */
+#playlist-section {
+    padding-top: 180px;
+    padding-bottom: 230px;
+}
+
+/* Last playlist item */
+.playlist-episode:last-child {
+    margin-bottom: 0;
+}
+
+/* Episode information */
+.playlist-episode-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+}
+
+/* Episode position */
+.playlist-index {
+    color: var(--color-gold);
+    font-weight: bold;
+    min-width: 30px;
+    text-align: right;
+}
+
+/* Episode actions */
+.playlist-episode-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+/* Clear playlist button */
+#playlist-clear-btn {
+    background: transparent;
+    color: var(--color-error);
+    border: 3px solid var(--color-error);
+    border-radius: 0;
+    padding: 8px 16px;
+    font: inherit;
+    cursor: pointer;
+    text-transform: uppercase;
+    box-shadow: 4px 4px 0 var(--color-error);
+    transition: all 0.3s ease;
+    margin-bottom: 20px;
+    display: block;
+    margin-left: auto;
+    width: fit-content;
+}
+
+#playlist-clear-btn:hover {
+    background: rgba(255, 107, 107, 0.2);
+}
+
+#playlist-clear-btn:focus-visible {
+    outline: 3px solid var(--color-error);
+    outline-offset: 2px;
+    box-shadow:
+            0 0 0 3px var(--color-error),
+            0 0 12px 4px rgba(255, 107, 107, 0.55);
+}
+
+/* Mobile playlist layout */
+@media (max-width: 600px) {
+    #playlist-section {
+        padding-top: 100px;
+    }
+
+    .playlist-container {
+        padding: clamp(12px, 3vw, 20px);
+    }
+
+    .playlist-episode {
+        flex-wrap: wrap;
+    }
+
+    .playlist-episode-info {
+        width: 100%;
+        margin-bottom: 8px;
+    }
+
+    .playlist-episode-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    #playlist-clear-btn {
+        padding: 6px 12px;
+        font-size: 0.9rem;
+        box-shadow: 3px 3px 0 var(--color-error);
+    }
+}
+
+/* Small mobile layout */
+@media (max-width: 480px) {
+    #playlist-section {
+        padding-top: 90px;
+    }
+
+    .playlist-episode-info {
+        flex-wrap: wrap;
+    }
+
+    .playlist-index {
+        min-width: 25px;
+    }
+
+    .playlist-title {
+        width: 100%;
+        margin-left: 35px;
+        white-space: normal;
+        overflow: visible;
+    }
+}

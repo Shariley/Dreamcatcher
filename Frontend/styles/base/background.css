@@ -1,0 +1,22 @@
+/* Default page background */
+body {
+    background-image: url("../../img/Dreamcatcher_Background_static.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* Animated home background */
+body.view-home {
+    background-image:
+            url("../../img/Dreamcatcher-Background.gif"),
+            url("../../img/Dreamcatcher_Background_static.png");
+}
+
+/* Disable animation for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    body.view-home {
+        background-image: url("../../img/Dreamcatcher_Background_static.png");
+    }
+}

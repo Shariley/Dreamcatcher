@@ -1,0 +1,32 @@
+/* Visually hidden content for screen readers */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Keyboard navigation skip link */
+.skip-link {
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    background: rgba(22, 21, 74, 0.98);
+    color: var(--color-gold);
+    border: 3px solid var(--color-gold);
+    box-shadow: 6px 6px 0 var(--color-pink);
+    padding: 8px 12px;
+    text-decoration: none;
+    transform: translateY(-150%);
+    z-index: 3000;
+}
+
+/* Reveal the skip link on keyboard focus */
+.skip-link:focus {
+    transform: translateY(0);
+}

@@ -1,0 +1,53 @@
+/* Account settings container */
+#account-page .dream-box {
+    transition: all 0.3s ease;
+}
+
+/* Account form layout */
+#account-page .dream-box form {
+    width: 100%;
+    max-width: 500px;
+    margin: 30px 0;
+}
+
+/* Password requirements */
+.password-requirements {
+    display: block;
+    margin-top: 5px;
+    font-size: 0.8rem;
+    color: var(--color-gold);
+    opacity: 0.8;
+}
+
+/* Password field spacing */
+#account-page .dream-box .password-input-wrapper {
+    margin-bottom: 5px;
+}
+
+/* Form actions */
+#change-password-form .account-form-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+/* Account deletion section */
+.account-deletion {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 2px solid var(--color-gold);
+}
+
+/* Account deletion title */
+.account-deletion-title {
+    margin-bottom: 20px;
+    color: var(--color-error);
+}
+
+/* Account deletion button */
+.account-deletion-button {
+    color: var(--color-error);
+    border-color: var(--color-error);
+    box-shadow: 4px 4px 0 var(--color-error);
+}

@@ -1,0 +1,64 @@
+/* Progress and time display */
+.progress-container {
+    grid-column: 1 / 2;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Shared slider styles */
+#progress-bar,
+#volume-control {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 10px;
+    background: var(--color-dark-blue);
+    border: 3px solid var(--color-gold);
+    box-shadow: 3px 3px 0 var(--color-pink);
+    border-radius: 0;
+}
+
+/* Slider widths */
+#progress-bar {
+    width: 100%;
+}
+
+#volume-control {
+    width: 140px;
+}
+
+/* WebKit slider thumb */
+#progress-bar::-webkit-slider-thumb,
+#volume-control::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    background: var(--color-gold);
+    border: 3px solid #a857d1;
+    border-radius: 0;
+    box-shadow: 3px 3px 0 var(--color-dark-purple);
+    cursor: pointer;
+}
+
+/* Firefox slider thumb */
+#progress-bar::-moz-range-thumb,
+#volume-control::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    background: var(--color-gold);
+    border: 3px solid var(--color-dark-purple);
+    border-radius: 0;
+    box-shadow: 3px 3px 0 var(--color-dark-purple);
+    cursor: pointer;
+}
+
+/* Firefox slider track */
+#progress-bar::-moz-range-track,
+#volume-control::-moz-range-track {
+    height: 10px;
+    background: var(--color-dark-blue);
+    border: 3px solid var(--color-pink);
+    border-radius: 0;
+}

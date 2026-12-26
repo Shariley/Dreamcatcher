@@ -1,0 +1,44 @@
+services:
+  backend:
+    build:
+      context: ./Backend
+      dockerfile: dockerfile
+
+    ports:
+      - "127.0.0.1:4000:4000"
+
+    environment:
+      PORT: 4000
+      HOST: "0.0.0.0"
+      FRONTEND_URLS: "http://localhost:1234,http://127.0.0.1:1234"
+      MONGODB_URI: "mongodb://mongo:27017"
+      SECRET_KEY: ${SECRET_KEY:?SECRET_KEY must be configured}
+
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+    networks:
+      - dreamcatcher-network
+
+  mongo:
+    image: mongo:8.0
+
+    volumes:
+      - mongodb_data:/data/db
+
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+    networks:
+      - dreamcatcher-network
+
+volumes:
+  mongodb_data:
+
+networks:
+  dreamcatcher-network:
+    driver: bridge

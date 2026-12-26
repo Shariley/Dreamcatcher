@@ -1,0 +1,45 @@
+/* Collection items */
+.favorite-episode,
+.playlist-episode {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--color-dark-blue);
+    border: 2px solid var(--color-pink);
+    border-radius: 0;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    color: var(--color-light-gold);
+    gap: 10px;
+}
+
+/* Episode titles */
+.favorite-episode h3,
+.playlist-title {
+    margin: 0;
+    flex-grow: 1;
+    text-align: left;
+    padding-right: 1rem;
+    font-size: 1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Title colors */
+.favorite-episode h3 {
+    color: var(--color-gold);
+}
+
+.playlist-title {
+    color: var(--color-light-gold);
+}
+
+/* Mobile collection items */
+@media (max-width: 600px) {
+    .favorite-episode,
+    .playlist-episode {
+        gap: 8px;
+        padding: 8px 10px;
+    }
+}

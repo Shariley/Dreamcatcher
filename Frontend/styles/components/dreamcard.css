@@ -1,0 +1,79 @@
+/* Dreamcard container */
+.podcast-item {
+    width: var(--card-base);
+    height: var(--card-base);
+    perspective: 1000px;
+    margin: 10px 0 !important;
+    overflow: hidden;
+    flex-shrink: 0;
+    position: relative;
+}
+
+/* Card flip animation */
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+}
+
+.podcast-item.flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+/* Card faces */
+.card-front,
+.card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    top: 0;
+    left: 0;
+    transform-style: preserve-3d;
+    overflow: hidden;
+}
+
+.card-back {
+    transform: rotateY(180deg);
+    position: relative;
+}
+
+/* Podcast cover container */
+.image-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+/* Podcast cover image */
+.content-image {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Front card frame */
+.frame-overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Back card frame */
+.card-back > img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}

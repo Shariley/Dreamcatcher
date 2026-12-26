@@ -1,0 +1,38 @@
+/* Base button */
+.button {
+    background: transparent;
+    color: var(--color-gold);
+    border: 3px solid var(--color-gold);
+    border-radius: 0;
+    padding: 10px 16px;
+    font: inherit;
+    cursor: pointer;
+    text-transform: uppercase;
+    box-shadow: 4px 4px 0 var(--color-gold);
+}
+
+/* Hover state */
+.button:hover {
+    background: rgba(238, 183, 85, 0.2);
+}
+
+/* Keyboard focus */
+.button:focus-visible {
+    outline: 3px solid var(--dc-focus-color);
+    outline-offset: 2px;
+}
+
+/* Ghost button variant */
+.button.ghost {
+    background: transparent;
+}
+
+/* Call-to-action button variant */
+.button.cta {
+    background: transparent;
+    font-weight: 700;
+}
+
+.button.cta:hover {
+    background: rgba(238, 183, 85, 0.2);
+}

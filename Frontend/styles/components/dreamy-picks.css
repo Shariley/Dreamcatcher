@@ -1,0 +1,81 @@
+/* Dreamy Picks container */
+.gold-card--picks {
+    --sugg-scale: 0.5;
+    --sugg-card: calc(var(--card-base) * var(--sugg-scale));
+    --sugg-gap: 14px;
+    --sugg-cols: 3;
+    --back-nudge-x: 4px;
+    --back-nudge-y: 4px;
+
+    width: min(1800px, 96vw);
+    margin-top: 18px;
+    overflow: visible;
+}
+
+/* Title bar */
+.gold-card--picks .picks-titlebar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+/* Section title */
+.gold-card--picks .picks-title {
+    margin: 0;
+    text-align: center;
+    color: var(--color-gold);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    display: inline-block;
+    padding: 4px 12px;
+}
+
+/* Loading and status message */
+.picks-status {
+    margin-top: 10px;
+    color: var(--color-gold);
+    background: rgba(22, 21, 74, 0.6);
+    border: 2px solid var(--color-gold);
+    padding: 8px 10px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.picks-status:empty {
+    display: none;
+}
+
+/* Tablet layout */
+@media (max-width: 900px) {
+    .gold-card--picks {
+        --sugg-cols: 2;
+        --sugg-scale: 0.6;
+        --sugg-gap: 12px;
+    }
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+    .gold-card--picks {
+        --sugg-scale: 0.7;
+    }
+
+    .gold-card--picks .picks-title {
+        font-size: clamp(18px, 6.2vw, 24px);
+        letter-spacing: 0.06em;
+        line-height: 1.1;
+    }
+}
+
+/* Expanded container */
+.gold-card--picks.is-zoomed {
+    --sugg-scale: 1;
+    --sugg-card: var(--card-base);
+    --sugg-gap: 16px;
+
+    width: min(1000px, 96vw);
+    margin-left: auto;
+    margin-right: auto;
+}

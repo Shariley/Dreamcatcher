@@ -1,0 +1,22 @@
+/* Genre selection layout */
+.quick-genres {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 10px 0 14px;
+}
+
+/* Genre chip button */
+.button.chip {
+    padding: 8px 12px;
+    font-size: 0.95rem;
+    box-shadow: 3px 3px 0 var(--color-gold);
+    border-color: var(--color-pink);
+    color: var(--color-dark-purple);
+    background: rgba(255, 210, 108, 0.3);
+}
+
+.button.chip:hover {
+    background: #f2d893;
+}

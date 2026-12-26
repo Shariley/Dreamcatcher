@@ -1,0 +1,62 @@
+/* Tooltip anchor */
+.gold-card--picks [data-tooltip] {
+    position: relative;
+    outline: none;
+}
+
+/* Shared tooltip properties */
+.gold-card--picks [data-tooltip]::after,
+.gold-card--picks [data-tooltip]::before {
+    position: absolute;
+    left: 50%;
+    background: rgba(22, 21, 74, 0.95);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.12s ease, transform 0.12s ease;
+}
+
+/* Tooltip message */
+.gold-card--picks [data-tooltip]::after {
+    content: attr(data-tooltip);
+    bottom: 100%;
+    transform: translate(-50%, -8px);
+    color: var(--color-gold);
+    border: 2px solid var(--color-gold);
+    padding: 6px 8px;
+    font: 700 12px/1 var(--font-family-base);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+/* Tooltip arrow */
+.gold-card--picks [data-tooltip]::before {
+    content: "";
+    bottom: calc(100% - 2px);
+    transform: translate(-50%, 4px) rotate(45deg);
+    width: 8px;
+    height: 8px;
+    border-left: 2px solid var(--color-gold);
+    border-top: 2px solid var(--color-gold);
+    z-index: 9998;
+}
+
+/* Tooltip visibility */
+.gold-card--picks [data-tooltip]:hover::after,
+.gold-card--picks [data-tooltip]:focus-visible::after,
+.gold-card--picks [data-tooltip]:hover::before,
+.gold-card--picks [data-tooltip]:focus-visible::before {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -10px);
+}
+
+/* Hide tooltips on touch devices */
+@media (pointer: coarse) {
+    .gold-card--picks [data-tooltip]::after,
+    .gold-card--picks [data-tooltip]::before {
+        display: none !important;
+    }
+}

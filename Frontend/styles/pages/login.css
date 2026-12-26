@@ -1,0 +1,111 @@
+/* Login container */
+#login .dream-box {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    transform: none;
+}
+
+/* Login form */
+#login-form {
+    width: 100%;
+    min-width: 0;
+    margin: 10px 0 0;
+}
+
+/* Password field spacing */
+#login-form .password-input-wrapper {
+    margin: 0;
+}
+
+/* Remember me checkbox */
+#login-form .checkbox-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 10px 0;
+}
+
+#login-form .checkbox-wrapper label {
+    margin: 0;
+}
+
+#login-form .checkbox-wrapper input {
+    width: auto;
+    margin: 0;
+}
+
+/* Login button */
+#login-form .login-button {
+    width: 100%;
+    margin: 0;
+}
+
+/* Registration and password reset links */
+#login .links {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    width: 100%;
+}
+
+#login .links > a,
+#login .links > button {
+    margin: 0;
+    text-align: center;
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+    #login {
+        padding-inline: 16px;
+    }
+
+    #login .dream-box {
+        max-width: 440px;
+        min-width: 0;
+        padding: 24px 18px;
+        gap: 16px;
+    }
+
+    #login-form > div {
+        margin: 0 0 20px;
+    }
+
+    #login .links {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    #login .links > a,
+    #login .links > button {
+        width: 100%;
+    }
+}
+
+/* Desktop layout */
+@media (min-width: 769px) {
+    #login .dream-box {
+        max-width: 650px;
+        padding: 40px 48px;
+        gap: 20px;
+    }
+
+    #login-form {
+        max-width: 450px;
+    }
+
+    #login-form > div {
+        margin: 0 0 24px;
+    }
+
+    #login .links {
+        max-width: 450px;
+        gap: 16px;
+    }
+
+    #login .links > a,
+    #login .links > button {
+        flex: 1;
+    }
+}

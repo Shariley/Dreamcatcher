@@ -1,0 +1,106 @@
+/* Centered section layout */
+.dream-section-center {
+    min-height: calc(100vh - var(--header-h, 180px));
+    min-block-size: calc(100vh - var(--header-h, 180px));
+    display: grid;
+    place-items: center;
+    align-content: center;
+    justify-content: center;
+    padding: 24px;
+    margin-top: var(--header-h, 180px);
+}
+
+/* Dream box container */
+.dream-box {
+    background: rgba(22, 21, 74, 0.92);
+    color: var(--color-gold);
+    border: 10px solid var(--color-gold);
+    box-shadow: 8px 8px 0 var(--color-pink);
+    border-radius: 0;
+    width: min(900px, 92vw);
+    padding: clamp(18px, 4vw, 36px);
+    margin-inline: auto;
+    position: relative;
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: 10px;
+}
+
+/* Box typography */
+.dream-box h2 {
+    margin: 0 0 10px;
+    font-size: clamp(22px, 4.2vw, 36px);
+    letter-spacing: 0.08em;
+}
+
+.dream-box p {
+    margin: 0;
+    font: 700 clamp(16px, 2.6vw, 20px)/1.35 var(--font-family-base);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+/* Decorative stars */
+.dream-box .stars {
+    margin-top: 14px;
+    font-size: clamp(16px, 2.8vw, 20px);
+    letter-spacing: 0.25em;
+}
+
+/* Keyboard focus */
+.dream-box:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+    box-shadow:
+            8px 8px 0 var(--color-pink),
+            0 0 6px rgba(238, 183, 85, .30);
+}
+
+/* Reset inherited text spacing */
+.dream-box p,
+.dream-box h1,
+.dream-box h2,
+.dream-box .stars {
+    padding-left: 0 !important;
+    margin-left: 0 !important;
+}
+
+/* Firefox layout compatibility */
+@-moz-document url-prefix() {
+    .dream-section-center {
+        display: -moz-grid;
+        -moz-box-sizing: border-box;
+        -moz-align-items: center;
+        -moz-justify-items: center;
+        height: 100%;
+    }
+
+    html,
+    body {
+        height: 100%;
+        overflow: auto;
+        display: block;
+    }
+
+    .dream-box {
+        -moz-box-sizing: border-box;
+        margin: auto;
+    }
+}
+
+/* Full-width centered sections */
+.section.dream-section-center,
+#login {
+    display: grid;
+    width: 100%;
+    justify-items: center;
+    padding-inline: clamp(12px, 4vw, 24px);
+}
+
+.section.dream-section-center .dream-box,
+#login .dream-box {
+    margin-inline: auto;
+    max-width: 900px;
+    width: min(900px, 92vw);
+}

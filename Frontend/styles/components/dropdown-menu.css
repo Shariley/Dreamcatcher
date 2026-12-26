@@ -1,0 +1,39 @@
+/* Dropdown container */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+/* Dropdown panel */
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: auto;
+    background: rgba(22, 21, 74, 0.95);
+    border: 2px solid var(--color-gold);
+    padding: 6px;
+    margin-top: 4px;
+    z-index: 2000;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 220px;
+    max-width: min(420px, 92vw);
+    overflow: auto;
+    transform: none;
+}
+
+/* Dropdown buttons */
+.dropdown-menu .button {
+    width: 100%;
+    text-align: left;
+}
+
+/* Centered dropdown alignment */
+.dropdown-menu[data-align="center"] {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    max-width: min(420px, calc(100vw - 16px));
+}

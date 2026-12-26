@@ -1,0 +1,82 @@
+/* Carousel layout */
+.picks-rail {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    justify-items: center;
+    gap: 12px;
+    position: relative;
+}
+
+/* Podcast grid */
+.picks-grid {
+    width: 100%;
+    display: grid;
+    justify-content: center;
+    justify-items: center;
+    justify-self: center;
+    gap: var(--sugg-gap);
+    grid-template-columns: repeat(
+        var(--sugg-cols),
+        var(--sugg-card)
+    );
+    min-width: 0;
+}
+
+/* Scaled Dreamcards */
+.picks-grid .podcast-item {
+    width: var(--sugg-card);
+    height: var(--sugg-card);
+    margin: 0;
+    position: relative;
+}
+
+/* Separate scaling from card flipping */
+.gold-card--picks .card-scale {
+    width: var(--card-base);
+    height: var(--card-base);
+    transform: scale(var(--sugg-scale));
+    transform-origin: top left;
+    transition: transform 180ms ease;
+}
+
+/* Back button in compact cards */
+.gold-card--picks:not(.is-zoomed) .card-back .back-button {
+    top: calc(17px + var(--back-nudge-y)) !important;
+    right: calc(29px + var(--back-nudge-x)) !important;
+    width: 97px;
+    height: 11px;
+    z-index: 3;
+}
+
+/* Mobile carousel layout */
+@media (max-width: 600px) {
+    .picks-rail {
+        overflow-x: visible;
+        padding-bottom: 6px;
+        grid-template-columns: 48px minmax(0, 1fr) 48px;
+        column-gap: 8px;
+    }
+
+    .gold-card--picks .picks-grid {
+        justify-content: center;
+        justify-items: center;
+        justify-self: center;
+    }
+}
+
+/* Expanded carousel layout */
+.gold-card--picks.is-zoomed .picks-rail {
+    grid-template-columns: 72px minmax(0, 1fr) 72px;
+    column-gap: 20px;
+}
+
+.gold-card--picks.is-zoomed .picks-grid {
+    padding-inline: 6px;
+}
+
+/* Back button in expanded cards */
+.gold-card--picks.is-zoomed .card-back .back-button {
+    top: 21px !important;
+    right: 33px !important;
+}

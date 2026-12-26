@@ -1,0 +1,51 @@
+# Dependencies
+node_modules/
+
+# Build output and cache
+dist/
+prod/
+.parcel-cache/
+coverage/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Certificates and private keys
+*.pem
+*.key
+*.crt
+*.cer
+*.p12
+*.pfx
+*.jks
+
+# Local SSL directories
+ssl/
+cert/
+certs/
+
+# Database files and backups
+*.db
+*.sqlite
+*.sqlite3
+*.bson
+*.dump
+*.mdb
+backups/
+dump/
+mongodb_data/
+
+# IDE settings
+.idea/
+*.iml
+.vscode/
+
+# Logs
+*.log
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db

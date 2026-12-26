@@ -1,0 +1,36 @@
+:root {
+    /* Brand colors */
+    --color-gold: #eeb755;
+    --color-pink: #fe92bf;
+    --color-purple: #411c66;
+    --color-dark-purple: #32003b;
+    --color-dark-blue: #1a1f5b;
+    --color-light-gold: #ffdf91;
+    --color-bright-gold: #ffd700;
+
+    /* Feedback colors */
+    --color-error: #ff6b6b;
+    --color-success: #4caf50;
+
+    /* Typography */
+    --font-family-base: Consolas, "Courier New", monospace;
+
+    /* Layout sizes and spacing */
+    --header-h: 80px;
+    --gap-home: 24px;
+    --gap-compact: 16px;
+    --card-base: 350px;
+
+    /* Keyboard focus */
+    --dc-focus-color: var(--color-gold);
+    --dc-focus-glow: 0 0 6px 1px rgba(238, 183, 85, .30);
+}
+
+/* Mobile page spacing */
+
+@media (max-width: 768px) {
+    :root {
+        --gap-home: 20px;
+        --gap-compact: 8px;
+    }
+}

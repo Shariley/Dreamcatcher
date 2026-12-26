@@ -1,0 +1,27 @@
+/* Tooltip positioning */
+#podcast-player button[data-tooltip] {
+    position: relative;
+}
+
+/* Tooltip appearance */
+#podcast-player button[data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 120%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--color-purple);
+    color: var(--color-gold);
+    font-size: 12px;
+    padding: 4px 8px;
+    border: 2px solid var(--color-gold);
+    border-radius: 0;
+    white-space: nowrap;
+    display: none;
+    z-index: 1500;
+}
+
+/* Tooltip hover state */
+#podcast-player button[data-tooltip]:hover::after {
+    display: block;
+}

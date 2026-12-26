@@ -1,0 +1,73 @@
+/* User menu container */
+.user-menu {
+    position: relative;
+    display: none;
+}
+
+/* User menu button */
+.user-menu-button {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: transparent;
+}
+
+.user-menu .user-menu-button {
+    white-space: nowrap;
+}
+
+/* Username indicator */
+#header-username {
+    color: var(--color-gold);
+    font-weight: bold;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    background: rgba(238, 183, 85, 0.1);
+    padding: 5px 12px;
+    border: 2px solid var(--color-gold);
+    border-radius: 0;
+    margin-right: 5px;
+    box-shadow: 2px 2px 0 var(--color-gold);
+}
+
+/* User dropdown */
+.user-menu .dropdown-menu {
+    right: 0;
+    left: auto;
+    min-width: 200px;
+}
+
+.user-menu .dropdown-menu .button {
+    margin: 2px 0;
+    white-space: nowrap;
+}
+
+/* Menu separator */
+.user-menu .dropdown-menu hr {
+    margin: 8px 0;
+    border-color: var(--color-gold);
+    opacity: 0.3;
+}
+
+/* Mobile username indicator */
+@media (max-width: 768px) {
+    #header-username {
+        font-size: 14px;
+        padding: 4px 8px;
+    }
+}
+
+/* Compact user menu */
+@media (max-width: 480px) {
+    .user-menu-button {
+        font-size: 14px;
+    }
+
+    #header-username {
+        max-width: 120px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}

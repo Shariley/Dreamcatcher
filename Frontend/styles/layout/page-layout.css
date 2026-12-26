@@ -1,0 +1,21 @@
+/* Home page spacing */
+.home-hero {
+    margin-top: calc(var(--header-h) + var(--gap-home)) !important;
+}
+
+/* Content page spacing */
+#results,
+#favorites-section,
+#podcast-details-section {
+    margin-top: calc(var(--header-h) + var(--gap-compact)) !important;
+    padding-top: 0 !important;
+}
+
+/* Page visibility */
+.section {
+    display: none;
+}
+
+.active {
+    display: block;
+}

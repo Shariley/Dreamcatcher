@@ -1,0 +1,73 @@
+/* Collection action buttons */
+.play-btn,
+.remove-fav-btn,
+.playlist-play-btn,
+.playlist-remove-btn {
+    background: transparent;
+    color: var(--color-gold);
+    border: 2px solid var(--color-gold);
+    border-radius: 0;
+    padding: 6px 10px;
+    cursor: pointer;
+    font-family: var(--font-family-base);
+    font-size: 0.9rem;
+    box-shadow: 2px 2px 0 var(--color-pink);
+}
+
+/* Favorite button spacing */
+.play-btn,
+.remove-fav-btn {
+    margin-left: 1rem;
+}
+
+/* Playlist button layout */
+.playlist-play-btn,
+.playlist-remove-btn {
+    transition: all 0.3s ease;
+    min-width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Hover state */
+.play-btn:hover,
+.remove-fav-btn:hover,
+.playlist-play-btn:hover {
+    background: rgba(238, 183, 85, 0.2);
+}
+
+/* Playlist remove button */
+.playlist-remove-btn {
+    border-color: var(--color-error);
+    color: var(--color-error);
+    box-shadow: 2px 2px 0 var(--color-error);
+}
+
+.playlist-remove-btn:hover {
+    background: rgba(255, 107, 107, 0.2);
+}
+
+/* Keyboard focus */
+.playlist-play-btn:focus-visible,
+.playlist-remove-btn:focus-visible {
+    outline: 3px solid var(--dc-focus-color);
+    outline-offset: 2px;
+    box-shadow: var(--dc-focus-glow);
+}
+
+/* Mobile action buttons */
+@media (max-width: 600px) {
+    .play-btn,
+    .remove-fav-btn,
+    .playlist-play-btn,
+    .playlist-remove-btn {
+        padding: 6px 8px;
+    }
+
+    .playlist-play-btn,
+    .playlist-remove-btn {
+        box-shadow: 2px 2px 0 var(--color-pink);
+    }
+}
